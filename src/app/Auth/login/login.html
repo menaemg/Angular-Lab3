@@ -1,0 +1,46 @@
+<div class="container ">
+  <div class="row justify-content-center mt-5">
+    <div class="col-12 col-sm-10 col-lg-6">
+      <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            [(ngModel)]="user.email"
+            name="email"
+            required
+            #email="ngModel"
+            pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"
+          >
+        </div>
+        <div *ngIf="(email.invalid && (email.touched || email.dirty)) || isSubmitted">
+          <div *ngIf="email.errors?.['required']">
+            <small style="color: red;">Email address is required.</small>
+          </div>
+
+          <div *ngIf="email.errors?.['pattern']">
+            <small style="color: red;">Please enter a correct email format.</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>x
+          <input type="password" class="form-control" [(ngModel)]="user.password" name="password" id="password" required #password="ngModel">
+        </div>
+        <div *ngIf="isSubmitted && password.errors?.['required']">
+          <small style="color: red;">password address is required.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3 w-100" [disabled]="loginForm.invalid">Submit</button>
+      </form>
+
+      <div>
+        <p class="text-center mt-4">Don't have account?
+          <a routerLink="/auth/register">Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
